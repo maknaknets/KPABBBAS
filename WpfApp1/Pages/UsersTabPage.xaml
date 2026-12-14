@@ -1,0 +1,45 @@
+﻿<Page x:Class="WpfApp1.Pages.UsersTabPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Пользователи">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Grid.Row="0" HorizontalAlignment="Center" Margin="5">
+            <Grid Width="230">
+                <TextBox x:Name="TextBoxSearch" ToolTip="Поиск по логину или ФИО"
+                         Tag="{Binding ElementName=HintSearch}" TextChanged="Filter_Changed"/>
+                <TextBlock x:Name="HintSearch" Text="Поиск: логин или ФИО" Style="{DynamicResource Hint}"/>
+            </Grid>
+            <ComboBox x:Name="ComboBoxSort" Width="230" SelectedIndex="0" ToolTip="Сортировка"
+                      SelectionChanged="Filter_Changed">
+                <ComboBoxItem Content="ФИО: А-Я"/>
+                <ComboBoxItem Content="Дата регистрации: сначала новые"/>
+                <ComboBoxItem Content="Логин: А-Я"/>
+            </ComboBox>
+            <ComboBox x:Name="ComboBoxFilter" Width="200" ToolTip="Фильтр по роли"
+                      DisplayMemberPath="Name" SelectedValuePath="ID" SelectionChanged="Filter_Changed"/>
+            <Button Content="Сбросить фильтры" ToolTip="Сбросить поиск, сортировку и фильтр" Click="ButtonReset_Click"/>
+        </WrapPanel>
+
+        <DataGrid x:Name="DataGridMain" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Логин" Binding="{Binding Login}"/>
+                <DataGridTextColumn Header="Роль" Binding="{Binding Role.Name}"/>
+                <DataGridTextColumn Header="ФИО" Binding="{Binding FIO}"/>
+                <DataGridTextColumn Header="Фото" Binding="{Binding Photo}"/>
+                <DataGridTextColumn Header="Дата регистрации" Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Добавить" ToolTip="Добавить запись" Click="ButtonAdd_Click"/>
+            <Button Content="Редактировать" ToolTip="Редактировать выбранную запись" Click="ButtonEdit_Click"/>
+            <Button Content="Удалить" ToolTip="Удалить выбранные записи" Click="ButtonDelete_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

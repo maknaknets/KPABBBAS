@@ -1,0 +1,37 @@
+﻿<Page x:Class="WpfApp1.Pages.AddUserPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Пользователь">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Width="560" VerticalAlignment="Center" Margin="0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="230"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Логин" TextWrapping="Wrap" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="TextBoxLogin" Grid.Row="0" Grid.Column="1" MaxLength="30" ToolTip="3-30 символов, только английские буквы и цифры"/>
+            <TextBlock Grid.Row="1" Text="Пароль (при правке можно не заполнять)" TextWrapping="Wrap" VerticalAlignment="Center" Margin="5"/>
+            <PasswordBox x:Name="PasswordBoxUser" Grid.Row="1" Grid.Column="1" ToolTip="От 6 символов, английская раскладка, минимум одна цифра. При правке пустое поле не меняет пароль"/>
+            <TextBlock Grid.Row="2" Text="Роль" TextWrapping="Wrap" VerticalAlignment="Center" Margin="5"/>
+            <ComboBox x:Name="ComboBoxRole" Grid.Row="2" Grid.Column="1" ToolTip="Выберите роль" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+            <TextBlock Grid.Row="3" Text="ФИО" TextWrapping="Wrap" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="TextBoxFio" Grid.Row="3" Grid.Column="1" MaxLength="100" ToolTip="Только буквы, пробелы и дефис" PreviewTextInput="Fio_PreviewTextInput"/>
+            <TextBlock Grid.Row="4" Text="Фото (необязательно)" TextWrapping="Wrap" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="TextBoxPhoto" Grid.Row="4" Grid.Column="1" MaxLength="200" ToolTip="Путь к файлу фотографии, например res/user.png"/>
+
+            <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button Content="Сохранить" ToolTip="Сохранить данные" Click="ButtonSave_Click"/>
+                <Button Content="Очистить" ToolTip="Очистить все поля" Click="ButtonClean_Click"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

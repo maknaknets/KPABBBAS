@@ -1,0 +1,38 @@
+﻿<Page x:Class="WpfApp1.Pages.RegPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Регистрация клиента">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Width="320" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,10">
+            <Grid>
+                <TextBox x:Name="TextBoxLogin" MaxLength="30"
+                         ToolTip="Логин: 3-30 символов, только английские буквы и цифры"
+                         Tag="{Binding ElementName=HintLogin}" TextChanged="Field_Changed"/>
+                <TextBlock x:Name="HintLogin" Text="Логин" Style="{DynamicResource Hint}"/>
+            </Grid>
+            <Grid>
+                <PasswordBox x:Name="PasswordBox1"
+                             ToolTip="Пароль: от 6 символов, английская раскладка, минимум одна цифра"
+                             Tag="{Binding ElementName=HintPassword1}" PasswordChanged="Field_Changed"/>
+                <TextBlock x:Name="HintPassword1" Text="Пароль" Style="{DynamicResource Hint}"/>
+            </Grid>
+            <Grid>
+                <PasswordBox x:Name="PasswordBox2" ToolTip="Повторите пароль"
+                             Tag="{Binding ElementName=HintPassword2}" PasswordChanged="Field_Changed"/>
+                <TextBlock x:Name="HintPassword2" Text="Повторите пароль" Style="{DynamicResource Hint}"/>
+            </Grid>
+            <Grid>
+                <TextBox x:Name="TextBoxFio" MaxLength="100" ToolTip="ФИО или название организации"
+                         Tag="{Binding ElementName=HintFio}" TextChanged="Field_Changed"/>
+                <TextBlock x:Name="HintFio" Text="ФИО или организация" Style="{DynamicResource Hint}"/>
+            </Grid>
+            <Grid>
+                <TextBox x:Name="TextBoxPhone" MaxLength="16" ToolTip="Телефон в формате +79991234567"
+                         PreviewTextInput="Phone_PreviewTextInput"
+                         Tag="{Binding ElementName=HintPhone}" TextChanged="Field_Changed"/>
+                <TextBlock x:Name="HintPhone" Text="Телефон +79991234567" Style="{DynamicResource Hint}"/>
+            </Grid>
+            <Button Content="Зарегистрироваться" ToolTip="Создать учётную запись клиента" Margin="5,15,5,5" Click="ButtonReg_Click"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

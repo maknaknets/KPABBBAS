@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="84bf6987d09a4dfa9fdc00d08f5946ba" Name="Diagram1">
+        <EntityTypeShape EntityType="DB_CargoModel.CargoType" Width="1.5" PointX="3" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.City" Width="1.5" PointX="0.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.Client" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.Driver" Width="1.5" PointX="3" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.OrderStatus" Width="1.5" PointX="3" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.Payment" Width="1.5" PointX="7.5" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.Role" Width="1.5" PointX="1.5" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.Route" Width="1.5" PointX="3" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.Shipment" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.Users" Width="1.5" PointX="0.75" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.Vehicle" Width="1.5" PointX="3" PointY="19.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_CargoModel.VehicleType" Width="1.5" PointX="0.75" PointY="20.375" IsExpanded="true" />
+        <AssociationConnector Association="DB_CargoModel.FK_Shipment_CargoType" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Route_FromCity" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Route_ToCity" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Client_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Shipment_Client" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Shipment_Driver" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Shipment_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Payment_Shipment" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Users_Role" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Shipment_Route" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Shipment_Vehicle" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_CargoModel.FK_Vehicle_VehicleType" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

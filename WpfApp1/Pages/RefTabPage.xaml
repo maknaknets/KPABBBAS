@@ -1,0 +1,38 @@
+﻿<Page x:Class="WpfApp1.Pages.RefTabPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Справочник">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Grid.Row="0" HorizontalAlignment="Center" Margin="5">
+            <Grid Width="230">
+                <TextBox x:Name="TextBoxSearch" ToolTip="Поиск по названию"
+                         Tag="{Binding ElementName=HintSearch}" TextChanged="Filter_Changed"/>
+                <TextBlock x:Name="HintSearch" Text="Поиск по названию" Style="{DynamicResource Hint}"/>
+            </Grid>
+            <ComboBox x:Name="ComboBoxSort" Width="230" SelectedIndex="0" ToolTip="Сортировка"
+                      SelectionChanged="Filter_Changed">
+                <ComboBoxItem Content="Название: А-Я"/>
+                <ComboBoxItem Content="Название: Я-А"/>
+            </ComboBox>
+            <Button Content="Сбросить фильтры" ToolTip="Сбросить поиск и сортировку" Click="ButtonReset_Click"/>
+        </WrapPanel>
+
+        <DataGrid x:Name="DataGridMain" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Добавить" ToolTip="Добавить запись" Click="ButtonAdd_Click"/>
+            <Button Content="Редактировать" ToolTip="Редактировать выбранную запись" Click="ButtonEdit_Click"/>
+            <Button Content="Удалить" ToolTip="Удалить выбранные записи" Click="ButtonDelete_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

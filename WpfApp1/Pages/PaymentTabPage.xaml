@@ -1,0 +1,50 @@
+﻿<Page x:Class="WpfApp1.Pages.PaymentTabPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Оплаты">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Grid.Row="0" HorizontalAlignment="Center" Margin="5">
+            <Grid Width="230">
+                <TextBox x:Name="TextBoxSearch" ToolTip="Поиск по названию груза или клиенту"
+                         Tag="{Binding ElementName=HintSearch}" TextChanged="Filter_Changed"/>
+                <TextBlock x:Name="HintSearch" Text="Поиск: груз или клиент" Style="{DynamicResource Hint}"/>
+            </Grid>
+            <ComboBox x:Name="ComboBoxSort" Width="230" SelectedIndex="0" ToolTip="Сортировка"
+                      SelectionChanged="Filter_Changed">
+                <ComboBoxItem Content="Дата: сначала новые"/>
+                <ComboBoxItem Content="Дата: сначала старые"/>
+                <ComboBoxItem Content="Сумма: по возрастанию"/>
+                <ComboBoxItem Content="Сумма: по убыванию"/>
+            </ComboBox>
+            <ComboBox x:Name="ComboBoxFilter" Width="200" SelectedIndex="0" ToolTip="Фильтр по способу оплаты"
+                      SelectionChanged="Filter_Changed">
+                <ComboBoxItem Content="Все способы"/>
+                <ComboBoxItem Content="Наличные"/>
+                <ComboBoxItem Content="Безналичный"/>
+                <ComboBoxItem Content="Карта"/>
+            </ComboBox>
+            <Button Content="Сбросить фильтры" ToolTip="Сбросить поиск, сортировку и фильтр" Click="ButtonReset_Click"/>
+        </WrapPanel>
+
+        <DataGrid x:Name="DataGridMain" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Дата оплаты" Binding="{Binding PayDate, StringFormat=dd.MM.yyyy}"/>
+                <DataGridTextColumn Header="Заказ" Binding="{Binding Shipment.Title}"/>
+                <DataGridTextColumn Header="Способ оплаты" Binding="{Binding Method}"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding Amount}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Добавить" ToolTip="Добавить запись" Click="ButtonAdd_Click"/>
+            <Button Content="Редактировать" ToolTip="Редактировать выбранную запись" Click="ButtonEdit_Click"/>
+            <Button Content="Удалить" ToolTip="Удалить выбранные записи" Click="ButtonDelete_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

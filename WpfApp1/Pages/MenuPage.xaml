@@ -1,0 +1,21 @@
+﻿<Page x:Class="WpfApp1.Pages.MenuPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Главное меню">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock x:Name="TextBlockWelcome" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+        <WrapPanel Width="640" HorizontalAlignment="Center">
+            <Button Content="Заказы" ToolTip="Перевозки: добавление, поиск, назначение транспорта" Click="ButtonShipments_Click"/>
+            <Button Content="Оплаты" ToolTip="Оплаты по заказам" Click="ButtonPayments_Click"/>
+            <Button Content="Клиенты" ToolTip="Клиенты компании" Click="ButtonClients_Click"/>
+            <Button Content="Транспорт" ToolTip="Автопарк" Click="ButtonVehicles_Click"/>
+            <Button Content="Водители" ToolTip="Водители компании" Click="ButtonDrivers_Click"/>
+            <Button Content="Отчёты и диаграммы" ToolTip="Отчёты за период и диаграммы" Click="ButtonReports_Click"/>
+            <Button x:Name="ButtonUsers" Content="Пользователи" ToolTip="Учётные записи (только администратор)" Click="ButtonUsers_Click"/>
+            <Button x:Name="ButtonRoutes" Content="Маршруты" ToolTip="Маршруты между городами (только администратор)" Click="ButtonRoutes_Click"/>
+            <Button x:Name="ButtonCargoTypes" Content="Типы грузов" ToolTip="Справочник типов грузов (только администратор)" Click="ButtonCargoTypes_Click"/>
+            <Button x:Name="ButtonCities" Content="Города" ToolTip="Справочник городов (только администратор)" Click="ButtonCities_Click"/>
+            <Button x:Name="ButtonVehicleTypes" Content="Типы транспорта" ToolTip="Справочник типов транспорта (только администратор)" Click="ButtonVehicleTypes_Click"/>
+        </WrapPanel>
+    </StackPanel>
+</Page>

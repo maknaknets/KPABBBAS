@@ -1,0 +1,34 @@
+﻿<Page x:Class="WpfApp1.Pages.AddDriverPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Водитель">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Width="560" VerticalAlignment="Center" Margin="0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="230"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="ФИО" TextWrapping="Wrap" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="TextBoxFio" Grid.Row="0" Grid.Column="1" MaxLength="100" ToolTip="Только буквы, пробелы и дефис" PreviewTextInput="Fio_PreviewTextInput"/>
+            <TextBlock Grid.Row="1" Text="Телефон" TextWrapping="Wrap" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="TextBoxPhone" Grid.Row="1" Grid.Column="1" MaxLength="16" ToolTip="Формат +79991234567" PreviewTextInput="Phone_PreviewTextInput"/>
+            <TextBlock Grid.Row="2" Text="Номер водительского удостоверения" TextWrapping="Wrap" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="TextBoxLicense" Grid.Row="2" Grid.Column="1" MaxLength="10" ToolTip="10 цифр без пробелов" PreviewTextInput="Digits_PreviewTextInput"/>
+            <TextBlock Grid.Row="3" Text="Стаж, лет (0-50)" TextWrapping="Wrap" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="TextBoxExperience" Grid.Row="3" Grid.Column="1" MaxLength="2" ToolTip="Только цифры, от 0 до 50" PreviewTextInput="Digits_PreviewTextInput"/>
+
+            <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button Content="Сохранить" ToolTip="Сохранить данные" Click="ButtonSave_Click"/>
+                <Button Content="Очистить" ToolTip="Очистить все поля" Click="ButtonClean_Click"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>
